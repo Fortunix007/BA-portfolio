@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Field-Service Workflow Optimisation | Fortune Akaleme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1F4E78;
+            --accent: #F39C12;
+            --dark: #2C3E50;
+            --light: #ECF0F1;
+            --white: #FFFFFF;
+            --text: #34495E;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            padding: 80px 60px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .case-number {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: 22px;
+            opacity: 0.9;
+            font-weight: 400;
+            max-width: 800px;
+        }
+
+        .content {
+            padding: 80px 60px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: var(--light);
+            border-radius: 15px;
+        }
+
+        .meta-item {
+            padding: 20px;
+            background: var(--white);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .meta-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .meta-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        h3 {
+            font-size: 24px;
+            color: var(--dark);
+            margin: 30px 0 15px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            font-size: 18px;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #FFF5E6 0%, #FFE9CC 100%);
+            border-left: 6px solid var(--accent);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .highlight-box h3 {
+            color: var(--dark);
+            margin-top: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .challenge-box {
+            background: #FEF3E7;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #E74C3C;
+        }
+
+        .solution-box {
+            background: #E8F8F5;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #27AE60;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 50px 60px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--accent);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .back-link:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .header, .content, .footer {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .meta-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="case-number">Case Study 01</span>
+            <h1>Field-Service Workflow Optimisation</h1>
+            <p class="subtitle">Transforming infrastructure operations through strategic process analysis and digital tool implementation</p>
+        </div>
+
+        <div class="content">
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <div class="meta-label">Client</div>
+                    <div class="meta-value">Clancy</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Industry</div>
+                    <div class="meta-value">Infrastructure & Utilities</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Duration</div>
+                    <div class="meta-value">March 2020 – September 2022</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Role</div>
+                    <div class="meta-value">Business Analyst</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Executive Summary</h2>
+                <p>Clancy, a leading infrastructure services provider, faced significant operational challenges in their field-service delivery processes across large-scale utility and civil engineering projects. Inefficient work-order scheduling, delayed job allocations, and communication gaps between field engineers and back-office teams resulted in project delays, increased costs, and reduced customer satisfaction.</p>
+                <p>As the lead Business Analyst, I conducted comprehensive workflow analysis, stakeholder engagement, and requirements engineering to identify bottlenecks and design data-driven solutions that optimised operational efficiency across multiple project sites.</p>
+            </div>
+
+            <div class="section">
+                <h2>Business Challenge</h2>
+                <div class="challenge-box">
+                    <h3>Operational Inefficiencies</h3>
+                    <ul>
+                        <li><strong>Delayed Job Allocation:</strong> Work orders were manually distributed, leading to delays of 24-48 hours in assigning field engineers to urgent infrastructure repair tasks</li>
+                        <li><strong>Communication Breakdowns:</strong> Field teams, site supervisors, and back-office planners operated in silos with limited real-time visibility into job status, asset availability, and project progress</li>
+                        <li><strong>Duplicate Efforts:</strong> Lack of centralised work-order tracking resulted in redundant site visits, wasted resources, and unnecessary handoffs between teams</li>
+                        <li><strong>Compliance Risks:</strong> Manual processes made it difficult to ensure adherence to safety protocols, regulatory requirements, and service-level agreements (SLAs)</li>
+                        <li><strong>Poor Workforce Utilisation:</strong> Engineers were often assigned to tasks without consideration of their location, skill set, or current workload, reducing productivity and increasing travel time</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Approach & Methodology</h2>
+                
+                <h3>1. Stakeholder Engagement & Requirements Gathering</h3>
+                <p>Conducted extensive stakeholder engagement across operational, engineering, and customer service teams:</p>
+                <ul>
+                    <li>Facilitated 15+ workshops with field supervisors, site engineers, planners, and back-office teams to capture business needs and pain points</li>
+                    <li>Performed job shadowing sessions with field engineers to understand day-to-day operational challenges</li>
+                    <li>Interviewed customer service representatives to identify recurring client complaints and service gaps</li>
+                    <li>Analysed historical work-order data to identify patterns, bottlenecks, and root causes of delays</li>
+                </ul>
+
+                <h3>2. Process Analysis & Documentation</h3>
+                <p>Conducted end-to-end analysis of asset management, work-order scheduling, and excavation/repair ticketing workflows:</p>
+                <ul>
+                    <li>Created detailed AS-IS process maps using BPMN to visualise current workflows, decision points, and handoffs</li>
+                    <li>Performed gap analysis to identify inefficiencies, redundancies, and opportunities for automation</li>
+                    <li>Developed TO-BE process models that streamlined job allocation, reduced manual touchpoints, and improved visibility</li>
+                    <li>Documented functional and non-functional requirements for a digital work-order management system</li>
+                </ul>
+
+                <h3>3. Solution Design & Collaboration</h3>
+                <p>Partnered with delivery and technical teams to design data-driven improvements:</p>
+                <ul>
+                    <li>Developed user stories and acceptance criteria aligned with operational KPIs and safety requirements</li>
+                    <li>Created wireframes and functional specifications for internal digital tools and reporting dashboards</li>
+                    <li>Designed automated job allocation logic based on engineer proximity, skill set, and real-time availability</li>
+                    <li>Established traceability matrices to ensure requirements aligned with business objectives and regulatory compliance</li>
+                </ul>
+
+                <h3>4. UAT & Change Management</h3>
+                <p>Supported User Acceptance Testing and ensured successful adoption:</p>
+                <ul>
+                    <li>Coordinated UAT sessions with field teams to validate system functionality and usability</li>
+                    <li>Gathered feedback and iterated on design to address user concerns and improve workflow efficiency</li>
+                    <li>Delivered training materials and documentation to support smooth transition to new processes</li>
+                    <li>Monitored KPIs post-implementation to measure impact and identify areas for continuous improvement</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Solutions Delivered</h2>
+                <div class="solution-box">
+                    <h3>Digital Work-Order Management System</h3>
+                    <p>Implemented a centralised platform that automated job allocation, tracked real-time progress, and improved communication between field and back-office teams.</p>
+                </div>
+                <div class="solution-box">
+                    <h3>Intelligent Job Allocation Engine</h3>
+                    <p>Designed algorithm-driven assignment logic that matched engineers to tasks based on proximity, expertise, and availability, reducing travel time and improving first-time fix rates.</p>
+                </div>
+                <div class="solution-box">
+                    <h3>Real-Time Reporting Dashboards</h3>
+                    <p>Created executive and operational dashboards providing visibility into SLA adherence, workforce utilisation, and project status, enabling data-driven decision-making.</p>
+                </div>
+                <div class="solution-box">
+                    <h3>Streamlined Asset Management Processes</h3>
+                    <p>Redesigned asset tracking and maintenance workflows to reduce equipment downtime and ensure regulatory compliance.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Key Results & Impact</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">35%</div>
+                        <div class="stat-label">Reduction in Job Allocation Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">28%</div>
+                        <div class="stat-label">Improvement in SLA Adherence</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">40%</div>
+                        <div class="stat-label">Decrease in Duplicate Site Visits</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">22%</div>
+                        <div class="stat-label">Increase in Workforce Utilisation</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Business Value</h3>
+                    <ul>
+                        <li><strong>Enhanced Customer Satisfaction:</strong> Faster response times and improved first-time fix rates led to higher client satisfaction scores and contract renewals</li>
+                        <li><strong>Cost Savings:</strong> Reduced travel time, fewer duplicate visits, and improved resource allocation resulted in significant operational cost reductions</li>
+                        <li><strong>Scalability:</strong> Digital workflows enabled Clancy to scale operations across multiple regions without proportional increases in administrative overhead</li>
+                        <li><strong>Regulatory Compliance:</strong> Automated tracking and reporting ensured consistent adherence to safety protocols and regulatory requirements</li>
+                        <li><strong>Data-Driven Culture:</strong> Real-time dashboards empowered managers to make informed decisions based on operational metrics rather than anecdotal evidence</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Technologies & Tools</h2>
+                <p><strong>Requirements & Agile Delivery:</strong> Azure DevOps, Jira, Confluence</p>
+                <p><strong>Process Modelling:</strong> Lucidchart, BPMN, Microsoft Visio</p>
+                <p><strong>Data Analysis:</strong> Microsoft Excel, SQL</p>
+                <p><strong>Collaboration:</strong> Microsoft Office Suite, Microsoft Teams</p>
+            </div>
+
+            <div class="section">
+                <h2>Lessons Learned</h2>
+                <ul>
+                    <li><strong>Stakeholder Buy-In is Critical:</strong> Early and continuous engagement with field teams ensured the solution addressed real pain points and gained user adoption</li>
+                    <li><strong>Data Quality Matters:</strong> Establishing data governance processes upfront prevented downstream issues with reporting accuracy and system reliability</li>
+                    <li><strong>Iterative Approach Works:</strong> Breaking the project into phases allowed for early wins, feedback incorporation, and reduced implementation risk</li>
+                    <li><strong>Change Management is Key:</strong> Investing in training and communication ensured smooth transition and minimised resistance to new processes</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Conclusion</h2>
+                <p>This field-service workflow optimisation initiative demonstrated the transformative impact of strategic business analysis in operational environments. By combining stakeholder engagement, rigorous process analysis, and data-driven solution design, I enabled Clancy to achieve measurable improvements in efficiency, cost savings, and customer satisfaction.</p>
+                <p>The project reinforced the importance of bridging business and IT, aligning technical solutions with operational realities, and maintaining a relentless focus on delivering tangible business value in complex, regulated industries.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3 style="margin-bottom: 15px; font-size: 28px;">Fortune Akaleme</h3>
+            <p style="margin-bottom: 10px;">Business Analyst | Process Optimisation Specialist</p>
+            <p style="opacity: 0.8;">📧 fortune.akaleme.ba@gmail.com | 📞 07858496783</p>
+            <a href="#" class="back-link">← Back to Portfolio</a>
+        </div>
+    </div>
+</body>
+</html>

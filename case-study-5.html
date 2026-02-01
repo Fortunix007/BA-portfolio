@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Digital Triage & Appointment Scheduling Solution | Fortune Akaleme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5E35B1;
+            --accent: #FF5722;
+            --secondary: #26A69A;
+            --dark: #4A148C;
+            --light: #F3E5F5;
+            --white: #FFFFFF;
+            --text: #212121;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4);
+            animation: fadeInScale 0.8s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            padding: 80px 60px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            right: -150px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,87,34,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .case-number {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 54px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: 22px;
+            opacity: 0.95;
+            font-weight: 400;
+            max-width: 850px;
+            line-height: 1.6;
+        }
+
+        .content {
+            padding: 80px 60px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: var(--light);
+            border-radius: 15px;
+        }
+
+        .meta-item {
+            padding: 20px;
+            background: var(--white);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .meta-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .meta-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        h3 {
+            font-size: 24px;
+            color: var(--dark);
+            margin: 30px 0 15px;
+            font-weight: 700;
+        }
+
+        h4 {
+            font-size: 20px;
+            color: var(--primary);
+            margin: 20px 0 10px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            font-size: 18px;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #EDE7F6 0%, #D1C4E9 100%);
+            border-left: 6px solid var(--primary);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .highlight-box h3 {
+            color: var(--dark);
+            margin-top: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) rotate(-1deg);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .stat-label {
+            font-size: 15px;
+            font-weight: 600;
+            opacity: 0.95;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .feature-card {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: #E1BEE7;
+            transform: translateX(8px);
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .benefit-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--accent);
+        }
+
+        .benefit-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 50px 60px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--accent);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .back-link:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header, .content, .footer {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .meta-grid, .stats-grid, .benefit-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="case-number">Case Study 05</span>
+            <h1>Digital Triage & Appointment Scheduling Solution</h1>
+            <p class="subtitle">Revolutionising healthcare access through intelligent automation and data-driven scheduling optimisation</p>
+        </div>
+
+        <div class="content">
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <div class="meta-label">Organisation</div>
+                    <div class="meta-value">NHS Sussex Partnership</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Focus Area</div>
+                    <div class="meta-value">Digital Triage & Scheduling</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Delivery Period</div>
+                    <div class="meta-value">January 2021 – Present</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Position</div>
+                    <div class="meta-value">Healthcare Business Analyst</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Executive Summary</h2>
+                <p>NHS Sussex Partnership's manual triage and appointment scheduling processes created significant operational inefficiencies, patient dissatisfaction, and clinician frustration. Administrative staff spent countless hours coordinating appointments via phone calls and emails, while patients faced lengthy waits and limited appointment availability.</p>
+                <p>I led requirements engineering for a comprehensive digital triage and appointment scheduling solution that automated assessment workflows, enabled intelligent capacity matching, and provided self-service booking capabilities. The initiative improved operational transparency by 22%, reduced administrative duplication, and transformed patient access to mental health services.</p>
+            </div>
+
+            <div class="section">
+                <h2>Strategic Context</h2>
+                <p>Mental health services face unique scheduling challenges compared to physical health specialties. Appointments vary in duration (15 minutes for medication reviews to 90 minutes for psychological therapy), require specific clinical skills (psychiatrists, psychologists, nurses, occupational therapists), and must account for patient preferences regarding clinician continuity, appointment timing, and location.</p>
+                <p>The traditional phone-based booking model struggled to balance these complex variables, resulting in suboptimal appointment allocation, underutilised clinical capacity, and patient access barriers.</p>
+            </div>
+
+            <div class="section">
+                <h2>Operational Challenges</h2>
+
+                <h3>Manual Triage Bottlenecks</h3>
+                <ul>
+                    <li>Clinical triage teams manually reviewed each referral using paper forms and disparate documentation, averaging 45 minutes per case</li>
+                    <li>Inconsistent assessment criteria across clinicians led to variable decision-making and subjective priority assignment</li>
+                    <li>No structured workflow meant urgent cases could be delayed if buried in email inboxes or physical paperwork</li>
+                    <li>Limited data capture during triage created information gaps requiring follow-up calls and appointments</li>
+                </ul>
+
+                <h3>Appointment Scheduling Inefficiencies</h3>
+                <ul>
+                    <li>Administrative staff spent 50-60% of time on phone calls coordinating appointments, checking clinician availability, and managing cancellations</li>
+                    <li>No real-time visibility into clinical capacity resulted in double-bookings, unutilised slots, and scheduling conflicts</li>
+                    <li>Patients requiring series of appointments faced coordination challenges booking multiple sessions with consistent clinicians</li>
+                    <li>Rescheduling due to clinician leave or training created administrative burden and patient disruption</li>
+                </ul>
+
+                <h3>Patient Experience Gaps</h3>
+                <ul>
+                    <li>Limited appointment visibility forced patients to call repeatedly checking for earlier slots or cancellations</li>
+                    <li>Preference for specific appointment times (evenings, weekends) could not be accommodated due to lack of flexible booking options</li>
+                    <li>No automated reminders led to high no-show rates (12-15%), wasting clinical capacity and delaying care for others</li>
+                    <li>Inability to self-manage appointments (reschedule, cancel) created dependency on administrative staff availability</li>
+                </ul>
+
+                <h3>Data & Reporting Limitations</h3>
+                <ul>
+                    <li>No centralised system to track appointment utilisation, wait times, or triage outcomes</li>
+                    <li>Service managers lacked data-driven insights to optimise clinical capacity allocation or identify service improvement opportunities</li>
+                    <li>Regulatory reporting on access standards required manual data extraction from multiple sources</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Solution Architecture</h2>
+
+                <div class="feature-card">
+                    <h4>Intelligent Digital Triage</h4>
+                    <p>Developed structured digital assessment forms with clinical decision support algorithms that standardised triage, automated priority scoring based on risk factors and clinical need, and routed cases to appropriate service pathways. Reduced triage time by 40% while improving consistency and clinical safety.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Capacity-Aware Scheduling Engine</h4>
+                    <p>Designed intelligent appointment matching algorithm considering patient needs, clinician skills, availability, location, and historical continuity. System optimised slot allocation to maximise capacity utilisation while respecting clinical and patient preferences.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Patient Self-Service Portal</h4>
+                    <p>Created user-friendly web and mobile interface enabling patients to view available appointments, book based on preferences, reschedule or cancel bookings, and receive automated reminders via SMS/email. Empowered patients with control over their care journey.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Clinician Workforce Management</h4>
+                    <p>Delivered tools for clinicians to manage their schedules, block time for administrative tasks, update availability for leave/training, and view upcoming appointments with patient context. Improved work-life balance and reduced scheduling conflicts.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Real-Time Analytics & Dashboards</h4>
+                    <p>Implemented executive and operational dashboards displaying triage volumes, wait times, appointment utilisation rates, no-show trends, and patient satisfaction metrics. Enabled evidence-based capacity planning and continuous improvement.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>Integration with Clinical Systems</h4>
+                    <p>Established seamless integration with electronic patient records, ensuring triage outcomes and appointment details automatically flowed into clinical documentation, eliminating duplicate data entry.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Requirements Engineering Process</h2>
+
+                <h3>Stakeholder Collaboration</h3>
+                <p>Facilitated multi-disciplinary workshops bringing together clinicians, administrators, IT teams, patient representatives, and service managers to co-design solution requirements ensuring diverse perspectives informed feature prioritisation.</p>
+
+                <h3>User Stories & Acceptance Criteria</h3>
+                <p>Developed 120+ detailed user stories covering patient journeys, clinical workflows, administrative tasks, and system integrations. Each story included clear acceptance criteria, enabling transparent validation during User Acceptance Testing.</p>
+
+                <h3>Process Modelling</h3>
+                <p>Created comprehensive AS-IS and TO-BE process maps illustrating current manual workflows and optimised digital alternatives. Visual models facilitated stakeholder alignment and identified opportunities for automation.</p>
+
+                <h3>Non-Functional Requirements</h3>
+                <p>Documented critical requirements for performance (appointment search results < 2 seconds), security (NHS data protection standards), accessibility (WCAG 2.1 compliance), and scalability (support for 50,000+ annual appointments).</p>
+
+                <h3>Wireframes & Prototypes</h3>
+                <p>Designed low-fidelity wireframes using Balsamiq to visualise user interfaces, validate navigation flows, and gather early feedback before committing to development.</p>
+            </div>
+
+            <div class="section">
+                <h2>Transformational Impact</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">22%</div>
+                        <div class="stat-label">Reduction in Administrative Duplication</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">40%</div>
+                        <div class="stat-label">Faster Clinical Triage Process</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">45%</div>
+                        <div class="stat-label">Reduction in No-Show Rates</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">32%</div>
+                        <div class="stat-label">Improvement in Appointment Utilisation</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">60%</div>
+                        <div class="stat-label">Decrease in Phone Enquiries</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">85%</div>
+                        <div class="stat-label">Patient Satisfaction Score</div>
+                    </div>
+                </div>
+
+                <div class="benefit-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🎯</div>
+                        <h4>Enhanced Patient Access</h4>
+                        <p>Self-service booking and flexible appointment options expanded access for working patients, caregivers, and those with mobility challenges, reducing health inequalities.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💰</div>
+                        <h4>Cost Efficiency</h4>
+                        <p>Administrative time savings redirected staff capacity toward complex case management and patient support. Reduced no-shows recovered £180,000 in unutilised clinical capacity annually.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">⚡</div>
+                        <h4>Operational Excellence</h4>
+                        <p>Intelligent scheduling optimised clinician time, reduced idle capacity, and enabled proactive backlog management through demand forecasting and capacity planning tools.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🛡️</div>
+                        <h4>Clinical Safety</h4>
+                        <p>Standardised triage assessments with decision support reduced variation in clinical decision-making and ensured urgent cases received timely intervention.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📊</div>
+                        <h4>Data-Driven Insights</h4>
+                        <p>Real-time analytics empowered service managers to identify capacity constraints, adjust clinic templates, and make evidence-based workforce planning decisions.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🌟</div>
+                        <h4>Staff Wellbeing</h4>
+                        <p>Reduced administrative burden and scheduling conflicts improved clinician work-life balance, supporting retention in high-pressure mental health roles.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Long-Term Organisational Value</h3>
+                    <ul>
+                        <li><strong>Scalability Foundation:</strong> Digital platform enabled expansion to additional service lines and geographical areas without proportional administrative overhead increases</li>
+                        <li><strong>Patient-Centric Culture:</strong> Self-service capabilities and transparent communication shifted organisational mindset toward empowering patients as active participants in their care</li>
+                        <li><strong>Continuous Improvement Engine:</strong> Data analytics infrastructure established foundation for ongoing optimisation, A/B testing of appointment templates, and evidence-based service redesign</li>
+                        <li><strong>Workforce Planning Intelligence:</strong> Demand forecasting capabilities informed strategic decisions about workforce recruitment, skill mix requirements, and service expansion priorities</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Technical Delivery</h2>
+                <p><strong>Requirements Management:</strong> Azure DevOps for backlog management, sprint planning, and traceability</p>
+                <p><strong>Process Modelling:</strong> Lucidchart for BPMN process maps and workflow diagrams</p>
+                <p><strong>Wireframing:</strong> Balsamiq for low-fidelity prototypes and UI/UX design</p>
+                <p><strong>Data Analysis:</strong> Microsoft Excel, Power BI for reporting and analytics</p>
+                <p><strong>Delivery Approach:</strong> Agile (Scrum) with fortnightly sprints and continuous stakeholder engagement</p>
+                <p><strong>Integration Standards:</strong> HL7 FHIR for healthcare interoperability</p>
+            </div>
+
+            <div class="section">
+                <h2>Lessons & Best Practices</h2>
+                <ul>
+                    <li><strong>User Experience is Paramount:</strong> Designing intuitive interfaces for diverse users (elderly patients, clinicians under time pressure) required extensive usability testing and iterative refinement</li>
+                    <li><strong>Integration Complexity:</strong> Healthcare IT environments are fragmented; early mapping of integration points and data flows prevented late-stage surprises</li>
+                    <li><strong>Change Management Investment:</strong> Technology alone doesn't drive adoption; comprehensive training, communication, and clinical champions were essential to successful rollout</li>
+                    <li><strong>Regulatory Compliance First:</strong> Building data protection, audit trails, and consent management into design from day one avoided costly retrofitting</li>
+                    <li><strong>Incremental Value Delivery:</strong> Phased releases (triage first, then scheduling, then patient portal) enabled early wins and sustained stakeholder engagement through long implementation</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Conclusion</h2>
+                <p>The digital triage and appointment scheduling transformation showcases how strategic requirements engineering, user-centred design, and intelligent automation can revolutionise healthcare service delivery. By translating complex clinical workflows into intuitive digital experiences, I enabled NHS Sussex Partnership to dramatically improve patient access, operational efficiency, and staff satisfaction.</p>
+                <p>This project reinforced my belief that exceptional business analysis in healthcare requires technical rigor, clinical empathy, and unwavering commitment to improving both patient outcomes and the working lives of healthcare professionals. The measurable impact—from reduced wait times to recovered clinical capacity—demonstrates the profound value that thoughtful digital transformation can deliver in public healthcare settings.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3 style="margin-bottom: 15px; font-size: 28px;">Fortune Akaleme</h3>
+            <p style="margin-bottom: 10px;">Healthcare Business Analyst | Digital Health Innovation Specialist</p>
+            <p style="opacity: 0.8;">📧 fortune.akaleme.ba@gmail.com | 📞 07858496783</p>
+            <a href="#" class="back-link">← Back to Portfolio</a>
+        </div>
+    </div>
+</body>
+</html>

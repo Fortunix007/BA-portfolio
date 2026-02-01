@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Infrastructure Asset Management System | Fortune Akaleme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700;900&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2C3E50;
+            --accent: #E74C3C;
+            --secondary: #3498DB;
+            --dark: #1A252F;
+            --light: #F8F9FA;
+            --white: #FFFFFF;
+            --text: #2C3E50;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: linear-gradient(to bottom right, #434343 0%, #000000 100%);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            padding: 80px 60px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(231, 76, 60, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .case-number {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: 22px;
+            opacity: 0.95;
+            font-weight: 400;
+            max-width: 800px;
+        }
+
+        .content {
+            padding: 80px 60px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: var(--light);
+            border-radius: 15px;
+        }
+
+        .meta-item {
+            padding: 20px;
+            background: var(--white);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .meta-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .meta-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 38px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        h3 {
+            font-size: 24px;
+            color: var(--dark);
+            margin: 30px 0 15px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            font-size: 18px;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #FFF5F5 0%, #FFE5E5 100%);
+            border-left: 6px solid var(--accent);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .highlight-box h3 {
+            color: var(--dark);
+            margin-top: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 50px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.95;
+        }
+
+        .process-step {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover {
+            background: #E8F4F8;
+            transform: translateX(5px);
+        }
+
+        .process-step h4 {
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .challenge-list {
+            background: #FFF3CD;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #FFC107;
+            margin: 25px 0;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 50px 60px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--accent);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .back-link:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header, .content, .footer {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .meta-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="case-number">Case Study 02</span>
+            <h1>Infrastructure Asset Management System</h1>
+            <p class="subtitle">Delivering intelligent asset tracking and predictive maintenance capabilities for critical infrastructure operations</p>
+        </div>
+
+        <div class="content">
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <div class="meta-label">Client</div>
+                    <div class="meta-value">Clancy</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Sector</div>
+                    <div class="meta-value">Infrastructure & Engineering</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Project Duration</div>
+                    <div class="meta-value">18 Months (2020-2022)</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Position</div>
+                    <div class="meta-value">Business Analyst</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Executive Summary</h2>
+                <p>Clancy's infrastructure operations depended on thousands of critical assets including excavation equipment, utility repair tools, survey instruments, and safety gear distributed across multiple project sites. The absence of a centralised asset management system led to equipment shortages, maintenance delays, compliance issues, and significant financial losses from lost or underutilised assets.</p>
+                <p>I led a comprehensive business analysis initiative to design and implement an intelligent asset management system that provided real-time tracking, predictive maintenance scheduling, and data-driven insights to optimise asset utilisation and reduce operational costs.</p>
+            </div>
+
+            <div class="section">
+                <h2>Business Problem</h2>
+                <div class="challenge-list">
+                    <h3>Key Challenges Identified</h3>
+                    <ul>
+                        <li><strong>Asset Visibility Gap:</strong> No centralised system to track equipment location, availability, or condition across 50+ active project sites</li>
+                        <li><strong>Reactive Maintenance:</strong> Equipment failures occurred unexpectedly, causing project delays and emergency repair costs averaging £15,000 per incident</li>
+                        <li><strong>Inefficient Resource Allocation:</strong> Project managers struggled to locate available equipment, leading to unnecessary rentals and capital expenditure</li>
+                        <li><strong>Compliance Risks:</strong> Difficulty tracking calibration dates, safety inspections, and regulatory certifications risked non-compliance and potential fines</li>
+                        <li><strong>Data Silos:</strong> Asset information was scattered across spreadsheets, paper logs, and departmental databases with no single source of truth</li>
+                        <li><strong>Lost Assets:</strong> Annual asset write-offs due to lost or stolen equipment exceeded £200,000</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Strategic Approach</h2>
+                
+                <div class="process-step">
+                    <h4>Phase 1: Discovery & Requirements Engineering</h4>
+                    <p>Conducted stakeholder interviews with site supervisors, equipment managers, finance teams, and field engineers to understand current pain points and operational needs. Analysed historical maintenance records, asset utilisation data, and financial impact of equipment downtime.</p>
+                </div>
+
+                <div class="process-step">
+                    <h4>Phase 2: Process Analysis & Gap Assessment</h4>
+                    <p>Mapped AS-IS workflows for asset procurement, allocation, maintenance, and disposal. Identified 37 distinct process inefficiencies and documented detailed gap analysis comparing current state against industry best practices.</p>
+                </div>
+
+                <div class="process-step">
+                    <h4>Phase 3: Solution Design & Requirements Specification</h4>
+                    <p>Developed comprehensive TO-BE process models incorporating automated asset tracking, IoT sensor integration, and predictive maintenance algorithms. Created detailed functional specifications, user stories, and acceptance criteria for system development.</p>
+                </div>
+
+                <div class="process-step">
+                    <h4>Phase 4: Vendor Selection & Solution Configuration</h4>
+                    <p>Led RFP process evaluating 8 asset management platforms. Facilitated workshops with shortlisted vendors to validate alignment with requirements. Partnered with IT and operations teams to configure selected solution for Clancy's specific operational context.</p>
+                </div>
+
+                <div class="process-step">
+                    <h4>Phase 5: UAT, Training & Deployment</h4>
+                    <p>Coordinated User Acceptance Testing across pilot sites. Developed training materials and conducted workshops for 120+ equipment managers and field engineers. Managed phased rollout across all project locations with continuous feedback loops.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Solution Components</h2>
+                
+                <h3>Real-Time Asset Tracking</h3>
+                <p>Implemented GPS-enabled tracking for mobile equipment and barcode/RFID tagging for stationary assets. Engineers could locate and reserve equipment via mobile app, eliminating manual search time and reducing equipment rental costs.</p>
+
+                <h3>Predictive Maintenance Engine</h3>
+                <p>Designed maintenance scheduling logic based on usage hours, operational conditions, and manufacturer guidelines. System automatically generated work orders when assets approached service thresholds, reducing unexpected breakdowns by 45%.</p>
+
+                <h3>Compliance & Certification Management</h3>
+                <p>Created automated alerts for upcoming calibration dates, safety inspections, and regulatory certifications. Digital documentation repository ensured audit-ready records and eliminated manual tracking spreadsheets.</p>
+
+                <h3>Analytics & Reporting Dashboards</h3>
+                <p>Developed executive dashboards displaying asset utilisation rates, maintenance costs, downtime trends, and financial ROI. Enabled data-driven decisions on equipment procurement, disposal, and reallocation strategies.</p>
+
+                <h3>Integration with Work-Order System</h3>
+                <p>Established seamless integration between asset management and field-service workflow systems, ensuring engineers had required equipment before arriving on-site and reducing job completion delays.</p>
+            </div>
+
+            <div class="section">
+                <h2>Measurable Outcomes</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">45%</div>
+                        <div class="stat-label">Reduction in Equipment Downtime</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">32%</div>
+                        <div class="stat-label">Decrease in Equipment Rental Costs</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">£180K</div>
+                        <div class="stat-label">Annual Savings from Reduced Asset Loss</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">28%</div>
+                        <div class="stat-label">Improvement in Asset Utilisation</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Compliance with Safety Certifications</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">60%</div>
+                        <div class="stat-label">Faster Equipment Allocation</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Strategic Business Impact</h3>
+                    <ul>
+                        <li><strong>Financial Performance:</strong> Total operational cost savings exceeded £450,000 annually through reduced rentals, lower maintenance costs, and minimised asset loss</li>
+                        <li><strong>Project Delivery:</strong> Improved equipment availability enabled faster project completion, reducing average project timelines by 12%</li>
+                        <li><strong>Risk Mitigation:</strong> Automated compliance tracking eliminated regulatory violations and associated financial penalties</li>
+                        <li><strong>Sustainability:</strong> Extended asset lifespan through predictive maintenance reduced environmental impact and supported corporate ESG goals</li>
+                        <li><strong>Strategic Planning:</strong> Data-driven insights informed capital expenditure decisions, optimising investment in new equipment purchases</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Technical Delivery</h2>
+                <p><strong>Requirements Management:</strong> Azure DevOps, Jira, Confluence</p>
+                <p><strong>Process Modelling:</strong> Lucidchart, BPMN 2.0, Microsoft Visio</p>
+                <p><strong>Data Analysis:</strong> Microsoft Excel (Advanced), SQL, Power BI</p>
+                <p><strong>Asset Management Platform:</strong> Enterprise-grade solution with IoT integration capabilities</p>
+                <p><strong>Collaboration Tools:</strong> Microsoft Teams, SharePoint, OneDrive</p>
+            </div>
+
+            <div class="section">
+                <h2>Key Insights & Best Practices</h2>
+                <ul>
+                    <li><strong>Data Quality is Foundation:</strong> Investing upfront in asset data cleansing and standardisation was critical to system accuracy and user trust</li>
+                    <li><strong>Change Management Drives Adoption:</strong> Hands-on training and demonstrating tangible time savings to field engineers secured buy-in and consistent system usage</li>
+                    <li><strong>Start Small, Scale Fast:</strong> Pilot deployment on 3 sites allowed for rapid iteration before enterprise-wide rollout, reducing implementation risks</li>
+                    <li><strong>Integration is Non-Negotiable:</strong> Seamless connectivity with existing work-order and finance systems prevented duplicate data entry and ensured single source of truth</li>
+                    <li><strong>Mobile-First Approach:</strong> Prioritising mobile accessibility for field teams ensured real-time data capture and eliminated end-of-day backlog of manual updates</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Conclusion</h2>
+                <p>The infrastructure asset management system transformation exemplifies how strategic business analysis can unlock substantial operational and financial value in capital-intensive industries. By bridging stakeholder needs with technical capabilities, I delivered a solution that not only solved immediate pain points but positioned Clancy for scalable, data-driven operations.</p>
+                <p>This project reinforced my commitment to rigorous requirements engineering, stakeholder-centric design, and relentless focus on measurable business outcomes—principles that continue to guide my approach to complex business transformation initiatives.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3 style="margin-bottom: 15px; font-size: 28px;">Fortune Akaleme</h3>
+            <p style="margin-bottom: 10px;">Business Analyst | Digital Transformation Specialist</p>
+            <p style="opacity: 0.8;">📧 fortune.akaleme.ba@gmail.com | 📞 07858496783</p>
+            <a href="#" class="back-link">← Back to Portfolio</a>
+        </div>
+    </div>
+</body>
+</html>

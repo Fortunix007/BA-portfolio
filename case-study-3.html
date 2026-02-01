@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Hospital Staffing & Rota Automation | Fortune Akaleme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2E7D32;
+            --accent: #FFA726;
+            --secondary: #00897B;
+            --dark: #1B5E20;
+            --light: #F1F8F4;
+            --white: #FFFFFF;
+            --text: #263238;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            padding: 80px 60px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .case-number {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 54px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: 22px;
+            opacity: 0.95;
+            font-weight: 400;
+            max-width: 850px;
+        }
+
+        .content {
+            padding: 80px 60px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: var(--light);
+            border-radius: 15px;
+        }
+
+        .meta-item {
+            padding: 20px;
+            background: var(--white);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .meta-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .meta-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        h3 {
+            font-size: 24px;
+            color: var(--dark);
+            margin: 30px 0 15px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            font-size: 18px;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            border-left: 6px solid var(--primary);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .highlight-box h3 {
+            color: var(--dark);
+            margin-top: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .stat-number {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 15px;
+            font-weight: 500;
+            opacity: 0.95;
+            line-height: 1.4;
+        }
+
+        .problem-card {
+            background: #FFF3E0;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #FF9800;
+        }
+
+        .solution-card {
+            background: #E8F5E9;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -46px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 50px 60px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--accent);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .back-link:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header, .content, .footer {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .meta-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="case-number">Case Study 03</span>
+            <h1>Hospital Staffing & Rota Automation</h1>
+            <p class="subtitle">Transforming healthcare workforce management through intelligent automation and process redesign</p>
+        </div>
+
+        <div class="content">
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <div class="meta-label">Organisation</div>
+                    <div class="meta-value">NHS Sussex Partnership</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Service Area</div>
+                    <div class="meta-value">Hospital Staffing Operations</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Timeline</div>
+                    <div class="meta-value">January 2021 – Present</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Role</div>
+                    <div class="meta-value">Healthcare Business Analyst</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Executive Overview</h2>
+                <p>NHS Sussex Partnership faced critical challenges in hospital staffing operations, with manual rota management processes leading to frequent shift gaps, last-minute agency bookings, and compromised patient care continuity. Short-notice staff absences and inefficient shift-fill processes resulted in operational delays, increased costs, and staff burnout.</p>
+                <p>As Healthcare Business Analyst, I led a comprehensive transformation of staffing workflows, delivering automated gap detection, intelligent worker matching, and real-time visibility tools that improved shift-fill efficiency by 10-15% and reduced unfilled shifts by 12%.</p>
+            </div>
+
+            <div class="section">
+                <h2>Clinical & Operational Context</h2>
+                <p>NHS Sussex Partnership provides mental health and learning disability services across acute inpatient units, community mental health teams, and specialist care facilities. Safe staffing levels are not just an operational metric—they are a clinical safety imperative directly impacting patient outcomes, regulatory compliance, and staff wellbeing.</p>
+                <p>The staffing challenge was particularly acute in mental health settings where continuity of care, therapeutic relationships, and consistent clinical observation are critical to patient safety and recovery.</p>
+            </div>
+
+            <div class="section">
+                <h2>Business Challenges</h2>
+                <div class="problem-card">
+                    <h3>Manual Rota Management</h3>
+                    <p>Ward managers spent 6-8 hours weekly manually creating and adjusting rotas across multiple spreadsheets, with limited visibility into staff availability, leave patterns, or skill mix requirements.</p>
+                </div>
+
+                <div class="problem-card">
+                    <h3>Reactive Shift-Fill Processes</h3>
+                    <p>Last-minute absences (sickness, emergencies) triggered reactive scramble to fill gaps, often resulting in expensive agency bookings or unsafe staffing levels. Average response time to fill urgent gaps exceeded 4 hours.</p>
+                </div>
+
+                <div class="problem-card">
+                    <h3>Inefficient Agency Coordination</h3>
+                    <p>Engaging agency staff involved multiple phone calls, email exchanges, and manual verification of credentials and availability. Lack of centralised booking platform meant duplicate requests and coordination failures.</p>
+                </div>
+
+                <div class="problem-card">
+                    <h3>Limited Workforce Intelligence</h3>
+                    <p>No data-driven insights into shift-fill patterns, agency spend trends, or staff utilisation rates. Leadership lacked visibility to make informed decisions about workforce planning and budget allocation.</p>
+                </div>
+
+                <div class="problem-card">
+                    <h3>Compliance & Safety Risks</h3>
+                    <p>Manual processes made it difficult to ensure compliance with safe staffing guidelines, mandatory training requirements, and working time regulations, exposing the organisation to regulatory risks.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Discovery & Analysis</h2>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>Stakeholder Engagement</h3>
+                        <p>Conducted 20+ interviews and workshops with ward managers, staffing coordinators, agency partners, finance teams, and IT stakeholders to understand current workflows, pain points, and requirements.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>Process Mapping</h3>
+                        <p>Created detailed AS-IS process maps documenting end-to-end rota creation, shift-gap identification, agency booking, and worker allocation workflows across 15 inpatient wards.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>Data Analysis</h3>
+                        <p>Analysed 12 months of historical staffing data covering 500+ annual shift interactions, identifying root causes of delays, peak demand periods, and cost drivers.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3>Gap Analysis</h3>
+                        <p>Documented 28 specific process inefficiencies, technology gaps, and areas where manual intervention could be replaced with intelligent automation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Solution Design</h2>
+                
+                <div class="solution-card">
+                    <h3>Automated Gap Detection Engine</h3>
+                    <p>Developed requirements for intelligent algorithm that automatically identified shift gaps based on safe staffing requirements, skill mix needs, and real-time availability data. System proactively alerted staffing teams 24-48 hours before shifts, enabling early intervention.</p>
+                </div>
+
+                <div class="solution-card">
+                    <h3>Intelligent Worker Matching</h3>
+                    <p>Designed matching logic considering staff preferences, proximity to ward, skill competencies, recent shift history, and cost efficiency. System ranked available workers and enabled one-click assignment, replacing manual phone calls.</p>
+                </div>
+
+                <div class="solution-card">
+                    <h3>Unified Agency Portal</h3>
+                    <p>Created centralised platform integrating multiple agency providers, enabling standardised booking requests, real-time availability checks, and automated credential verification. Eliminated duplicate communications and reduced booking time from hours to minutes.</p>
+                </div>
+
+                <div class="solution-card">
+                    <h3>Real-Time Visibility Dashboards</h3>
+                    <p>Delivered ward-level and executive dashboards displaying shift-fill rates, agency spend, staff utilisation, and compliance metrics. Enabled data-driven decisions and transparent performance monitoring.</p>
+                </div>
+
+                <div class="solution-card">
+                    <h3>Mobile Staff Portal</h3>
+                    <p>Developed mobile-friendly interface allowing bank staff to view available shifts, indicate availability, and accept bookings directly from smartphones, increasing engagement and reducing response times.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Implementation & Delivery</h2>
+                
+                <h3>Requirements Documentation</h3>
+                <p>Produced comprehensive functional and non-functional requirements including user stories, acceptance criteria, process flows (AS-IS and TO-BE), data mapping specifications, and integration requirements with existing HR and rostering systems.</p>
+
+                <h3>Stakeholder Alignment</h3>
+                <p>Facilitated regular workshops with ward managers, IT, finance, and agency coordinators to validate requirements, prioritise features using MoSCoW methodology, and ensure solution addressed real operational needs.</p>
+
+                <h3>User Acceptance Testing</h3>
+                <p>Coordinated UAT across pilot wards, gathering feedback from 40+ end users and iterating on design to improve usability, accuracy, and workflow efficiency.</p>
+
+                <h3>Training & Change Management</h3>
+                <p>Developed training materials, user guides, and conducted hands-on sessions for ward managers and staffing coordinators to ensure successful adoption and consistent usage of new platform.</p>
+            </div>
+
+            <div class="section">
+                <h2>Measurable Impact</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">10-15%</div>
+                        <div class="stat-label">Improvement in Shift-Fill Turnaround Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12%</div>
+                        <div class="stat-label">Reduction in Unfilled or Late-Filled Shifts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">65%</div>
+                        <div class="stat-label">Faster Agency Booking Process</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Annual Shift Interactions Supported</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">35%</div>
+                        <div class="stat-label">Reduction in Last-Minute Escalations</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Compliance with Safe Staffing Guidelines</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Strategic Outcomes</h3>
+                    <ul>
+                        <li><strong>Patient Safety:</strong> Improved shift-fill rates ensured consistent safe staffing levels, reducing clinical risks and supporting better patient outcomes</li>
+                        <li><strong>Cost Efficiency:</strong> Reduced reliance on expensive last-minute agency bookings through proactive gap management and better utilisation of internal bank staff</li>
+                        <li><strong>Staff Satisfaction:</strong> Reduced administrative burden on ward managers freed up time for clinical leadership and direct patient care activities</li>
+                        <li><strong>Operational Resilience:</strong> Enhanced ability to respond to unexpected absences and demand surges without compromising service quality</li>
+                        <li><strong>Data-Driven Culture:</strong> Real-time dashboards empowered leadership to identify trends, allocate resources strategically, and drive continuous improvement</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Tools & Methodologies</h2>
+                <p><strong>Requirements Engineering:</strong> User stories, acceptance criteria, functional specifications, traceability matrices</p>
+                <p><strong>Process Modelling:</strong> BPMN, AS-IS / TO-BE process maps, swimlane diagrams</p>
+                <p><strong>Delivery Framework:</strong> Agile (Scrum), iterative development with regular stakeholder feedback</p>
+                <p><strong>Collaboration Tools:</strong> Azure DevOps, Microsoft Office Suite, Lucidchart, Balsamiq</p>
+                <p><strong>Data Analysis:</strong> Microsoft Excel (Advanced), Power BI dashboards</p>
+            </div>
+
+            <div class="section">
+                <h2>Lessons Learned</h2>
+                <ul>
+                    <li><strong>Clinical Context Matters:</strong> Understanding healthcare-specific constraints (safe staffing ratios, skill mix, regulatory requirements) was essential to designing appropriate solutions</li>
+                    <li><strong>User-Centric Design:</strong> Engaging ward managers throughout requirements and UAT phases ensured the solution fit seamlessly into daily workflows and gained strong adoption</li>
+                    <li><strong>Data Quality is Critical:</strong> Ensuring accurate, up-to-date staff availability and competency data was foundational to intelligent matching algorithms working effectively</li>
+                    <li><strong>Change is Incremental:</strong> Phased rollout across pilot wards allowed for learning and refinement before enterprise-wide deployment, reducing implementation risks</li>
+                    <li><strong>Communication is Continuous:</strong> Regular updates to stakeholders built trust, managed expectations, and ensured alignment throughout the project lifecycle</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Conclusion</h2>
+                <p>The hospital staffing and rota automation initiative demonstrates how thoughtful business analysis can transform critical healthcare operations. By combining deep stakeholder engagement, rigorous process analysis, and intelligent automation, I delivered tangible improvements in patient safety, operational efficiency, and staff wellbeing.</p>
+                <p>This project reinforced my passion for healthcare transformation and my commitment to delivering solutions that genuinely improve lives—whether for patients receiving care, clinical staff delivering it, or managers coordinating it all.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3 style="margin-bottom: 15px; font-size: 28px;">Fortune Akaleme</h3>
+            <p style="margin-bottom: 10px;">Healthcare Business Analyst | Process Transformation Specialist</p>
+            <p style="opacity: 0.8;">📧 fortune.akaleme.ba@gmail.com | 📞 07858496783</p>
+            <a href="#" class="back-link">← Back to Portfolio</a>
+        </div>
+    </div>
+</body>
+</html>
